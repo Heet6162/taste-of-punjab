@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | The Taste Of Punjab</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/fontawesome.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/performance.css">
+<script>
+(function () {
+    if (localStorage.getItem('top-theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+    }
+})();
+</script>
+</head>
+<body>
+<div id="toast-container"></div>
+<div id="site-nav"></div>
+
+<section class="section" style="padding-top: 160px;">
+    <div class="section-title reveal active">
+        <span class="tag">Visual Journey</span>
+        <h2>Restaurant Gallery</h2>
+        <div class="divider"></div>
+    </div>
+
+    <div class="gallery-filters reveal active" id="gallery-filters">
+        <button type="button" class="active" data-filter="all">All</button>
+        <button type="button" data-filter="food">Food &amp; Dishes</button>
+        <button type="button" data-filter="interior">Restaurant Interior</button>
+        <button type="button" data-filter="events">Events &amp; Celebrations</button>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+        <div class="gallery-item reveal active" data-cat="food"><img src="images/Dal Makhani.jpg" alt="Dal Makhani" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="food"><img src="images/Royal Punjabi.jpg" alt="Punjabi Thali" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="food"><img src="images/Garlic Naan.jpg" alt="Garlic Naan" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="food"><img src="images/panner butter masala.jpg" alt="Paneer Butter Masala" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="food"><img src="images/Gulab jamun.jpg" alt="Gulab Jamun" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="food"><img src="images/lassi.jpg" alt="Punjabi Lassi" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="food"><img src="images/sahi.jpg" alt="Shahi Paneer" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="food"><img src="images/chole_kulchhe.jpg" alt="Amritsari Chole Kulche" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="interior"><img src="images/Restaurant Interior.jpg" alt="Restaurant Interior" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="interior"><img src="images/Dining Hall.jpg" alt="Dining Hall" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="interior"><img src="images/Restaurant Ambience.jpg" alt="Restaurant Ambience" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="events"><img src="images/Festival Celebration.jpg" alt="Festival Celebration" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="events"><img src="images/Special Event.jpg" alt="Special Event" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="food"><img src="images/palak panner.jpg" alt="Palak Paneer" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="gallery-item reveal active" data-cat="food"><img src="images/Lachha Paratha.jpg" alt="Lachha Paratha" loading="lazy"><div class="zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+    </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="config/supabase.js"></script>
+<script src="assets/js/supabase-app.js"></script>
+<script>TopApp.initShell("gallery");</script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    TopApp.bindGlobalInteractions();
+    var filters = document.getElementById("gallery-filters");
+    if (filters) {
+        filters.addEventListener("click", function (e) {
+            var btn = e.target.closest("button[data-filter]");
+            if (!btn) return;
+            var allBtns = filters.querySelectorAll("button");
+            for (var i = 0; i < allBtns.length; i++) allBtns[i].classList.remove("active");
+            btn.classList.add("active");
+            var cat = btn.getAttribute("data-filter");
+            var items = document.querySelectorAll("#gallery-grid .gallery-item");
+            for (var j = 0; j < items.length; j++) {
+                items[j].style.display = (cat === "all" || items[j].getAttribute("data-cat") === cat) ? "" : "none";
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

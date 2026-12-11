@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews | The Taste Of Punjab</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/fontawesome.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/performance.css">
+<script>
+(function () {
+    if (localStorage.getItem('top-theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+    }
+})();
+</script>
+</head>
+<body>
+<div id="toast-container"></div>
+<div id="site-nav"></div>
+
+<section class="section" style="padding-top:160px;">
+    <div class="section-title reveal active">
+        <span class="tag">Guest Experiences</span>
+        <h2>Customer Reviews</h2>
+        <div class="divider"></div>
+    </div>
+
+    <div class="reveal active" style="text-align:center; margin-bottom:56px;">
+        <div id="avg-rating" style="font-size:64px; color:var(--gold); font-family:'Playfair Display',serif; font-weight:700; line-height:1;">4.8</div>
+        <div id="avg-stars" style="font-size:22px; color:var(--gold); letter-spacing:3px; margin:8px 0;">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <div id="review-count" style="color:var(--text-muted); font-size:14px;">Based on verified guest reviews</div>
+    </div>
+
+    <div class="testimonials-grid" id="reviews-grid"></div>
+
+    <div class="form-wrap reveal active" style="max-width:620px; margin:60px auto 0;">
+        <h3 style="color:var(--gold); margin-bottom:20px; text-align:center;">Share Your Experience</h3>
+        <div id="rev-alert"></div>
+        <form id="review-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" id="rev-name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Favourite Dish</label>
+                    <input type="text" id="rev-dish" placeholder="e.g. Dal Makhani">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Rating *</label>
+                <select id="rev-rating" required>
+                    <option value="5">5 Stars - Royal Experience</option>
+                    <option value="4">4 Stars - Very Good</option>
+                    <option value="3">3 Stars - Good</option>
+                    <option value="2">2 Stars - Fair</option>
+                    <option value="1">1 Star - Poor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Your Review *</label>
+                <textarea id="rev-comments" rows="4" required placeholder="Tell us about the food and service..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-ripple form-full">
+                <i class="fa-solid fa-star"></i> &nbsp;Submit Review
+            </button>
+        </form>
+    </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="config/supabase.js"></script>
+<script src="assets/js/supabase-app.js"></script>
+<script>TopApp.initShell("review");</script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    TopApp.bindGlobalInteractions();
+
+    function loadReviews() {
+        TopApp.getReviews().then(function (rows) {
+            var grid = document.getElementById("reviews-grid");
+            if (grid) grid.innerHTML = rows.map(TopApp.renderTestimonialCard).join("");
+            if (rows.length > 0) {
+                var sum = rows.reduce(function (acc, r) { return acc + parseInt(r.rating || 5, 10); }, 0);
+                var avg = (sum / rows.length).toFixed(1);
+                document.getElementById("avg-rating").textContent = avg;
+                document.getElementById("review-count").textContent = "Based on " + rows.length + " guest review" + (rows.length === 1 ? "" : "s");
+            }
+        });
+    }
+    loadReviews();
+
+    var form = document.getElementById("review-form");
+    var alertBox = document.getElementById("rev-alert");
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var payload = {
+            full_name: document.getElementById("rev-name").value.trim(),
+            dish_name: document.getElementById("rev-dish").value.trim(),
+            rating: parseInt(document.getElementById("rev-rating").value, 10) || 5,
+            comments: document.getElementById("rev-comments").value.trim(),
+            status: "Approved"
+        };
+        TopApp.insertRow("feedback", payload).then(function (res) {
+            var note = res.mode === "supabase"
+                ? "Thank you! Your review has been saved to Supabase."
+                : "Review preview submitted! (Add your Supabase anonKey in config/supabase.js to save directly to Supabase.)";
+            alertBox.innerHTML = '<div class="alert alert-success" style="margin-bottom:18px;">' + TopApp.esc(note) + '</div>';
+            form.reset();
+            if (res.mode === "supabase") { loadReviews(); }
+            else {
+                var grid = document.getElementById("reviews-grid");
+                if (grid) grid.insertAdjacentHTML("afterbegin", TopApp.renderTestimonialCard(payload));
+            }
+        }).catch(function (err) {
+            alertBox.innerHTML = '<div class="alert alert-error" style="margin-bottom:18px;">Could not submit review: ' + TopApp.esc(err.message) + '</div>';
+        });
+    });
+});
+</script>
+</body>
+</html>

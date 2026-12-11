@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu | The Taste Of Punjab</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/fontawesome.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/performance.css">
+<script>
+(function () {
+    if (localStorage.getItem('top-theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+    }
+})();
+</script>
+</head>
+<body>
+<div id="toast-container"></div>
+<div id="site-nav"></div>
+
+<section class="section" style="padding-top: 150px;">
+    <div class="section-title reveal active">
+        <span class="tag">Authentic Delicacies</span>
+        <h2>Our Royal Menu</h2>
+        <div class="divider"></div>
+    </div>
+
+    <div class="menu-search-bar" style="max-width:480px; margin:0 auto 28px; position:relative;">
+        <input type="text" id="menu-search" placeholder="Search paneer, dal, lassi, thali..." style="width:100%; padding:13px 18px 13px 44px; border-radius:30px; border:1px solid var(--glass-border); background:var(--bg-card); color:var(--text-main);">
+        <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:18px; top:50%; transform:translateY(-50%); color:var(--gold);"></i>
+    </div>
+
+    <div class="category-tabs" id="category-tabs">
+        <button type="button" class="active" data-filter="all">All Dishes</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+        <div style="grid-column:1/-1; text-align:center; padding:50px; color:var(--text-muted);">Loading menu...</div>
+    </div>
+</section>
+
+<div class="modal-overlay" id="food-modal">
+    <div class="modal-box">
+        <button type="button" class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+        <img src="" alt="" class="modal-img" id="modal-img">
+        <div class="modal-body">
+            <div class="cat-label" id="modal-cat"></div>
+            <h3 id="modal-name"></h3>
+            <p id="modal-desc"></p>
+            <div class="modal-price" id="modal-price"></div>
+            <button type="button" class="btn btn-primary btn-ripple" id="modal-add-cart" data-id="" data-name="" data-price="" data-image="">
+                <i class="fa-solid fa-cart-plus"></i> &nbsp;Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="config/supabase.js"></script>
+<script src="assets/js/supabase-app.js"></script>
+<script>TopApp.initShell("menu");</script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    TopApp.bindGlobalInteractions();
+
+    var activeFilter = "all";
+    var searchQuery = "";
+
+    function applyMenuFilter() {
+        var cards = document.querySelectorAll("#menu-grid .food-card");
+        var visible = 0;
+        for (var i = 0; i < cards.length; i++) {
+            var cat = cards[i].getAttribute("data-category");
+            var name = (cards[i].getAttribute("data-name") || "").toLowerCase();
+            var match = (activeFilter === "all" || cat === activeFilter) && name.indexOf(searchQuery) !== -1;
+            cards[i].style.display = match ? "" : "none";
+            if (match) visible++;
+        }
+        var emptyEl = document.getElementById("menu-empty");
+        if (emptyEl) emptyEl.style.display = visible === 0 ? "block" : "none";
+    }
+
+    var searchInput = document.getElementById("menu-search");
+    if (searchInput) {
+        searchInput.addEventListener("input", function () {
+            searchQuery = searchInput.value.trim().toLowerCase();
+            applyMenuFilter();
+        });
+    }
+
+    TopApp.getMenuData().then(function (data) {
+        var tabsEl = document.getElementById("category-tabs");
+        if (tabsEl) {
+            var tabsHtml = '<button type="button" class="active" data-filter="all">All Dishes</button>';
+            data.categories.forEach(function (c) {
+                tabsHtml += '<button type="button" data-filter="' + TopApp.esc(c.category_slug) + '">' + TopApp.esc(c.category_name) + '</button>';
+            });
+            tabsEl.innerHTML = tabsHtml;
+            tabsEl.addEventListener("click", function (e) {
+                var btn = e.target.closest("button[data-filter]");
+                if (!btn) return;
+                var allBtns = tabsEl.querySelectorAll("button");
+                for (var i = 0; i < allBtns.length; i++) allBtns[i].classList.remove("active");
+                btn.classList.add("active");
+                activeFilter = btn.getAttribute("data-filter");
+                applyMenuFilter();
+            });
+        }
+
+        var gridEl = document.getElementById("menu-grid");
+        if (gridEl) {
+            gridEl.innerHTML = data.foods.map(TopApp.renderFoodCard).join("") +
+                '<div id="menu-empty" style="display:none; grid-column:1/-1; text-align:center; padding:50px; color:var(--text-muted);">No matching dishes found.</div>';
+        }
+    });
+});
+</script>
+</body>
+</html>

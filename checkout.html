@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | The Taste Of Punjab</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/fontawesome.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/performance.css">
+<script>
+(function () {
+    if (localStorage.getItem('top-theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+    }
+})();
+</script>
+</head>
+<body>
+<div id="toast-container"></div>
+<div id="site-nav"></div>
+
+<section class="section" style="padding-top:130px;">
+    <div class="section-title reveal active">
+        <span class="tag">Almost There</span>
+        <h2>Checkout</h2>
+        <div class="divider"></div>
+    </div>
+
+    <div id="checkout-empty" style="display:none; text-align:center; padding:60px 0;">
+        <h3>Your cart is empty</h3>
+        <p style="color:var(--text-muted); margin:12px 0 24px;">Add dishes from the menu before checking out.</p>
+        <a href="menu.html" class="btn btn-primary btn-ripple">Explore Menu</a>
+    </div>
+
+    <div id="checkout-success" class="form-wrap" style="display:none; text-align:center; max-width:600px; margin:0 auto; padding:50px 40px;">
+        <div style="font-size:56px; margin-bottom:20px; color:var(--green);">&#10004;</div>
+        <h3 style="color:var(--gold); margin-bottom:12px;">Order Placed Successfully!</h3>
+        <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:24px;">
+            Your Order ID is <strong id="placed-order-id" style="color:var(--gold);">#1</strong>.
+        </p>
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+            <a href="receipt.html" class="btn btn-primary btn-ripple">View / Print Receipt</a>
+            <a href="menu.html" class="btn btn-outline btn-ripple">Order More</a>
+        </div>
+    </div>
+
+    <div id="checkout-grid" class="cart-layout reveal active">
+        <div class="form-wrap">
+            <h3 style="color:var(--gold); margin-bottom:20px;">Delivery Details</h3>
+            <form id="checkout-form">
+                <div class="form-group"><label>Full Name *</label><input type="text" id="chk-name" required placeholder="Recipient name"></div>
+                <div class="form-group"><label>Mobile Number *</label><input type="tel" id="chk-mobile" required placeholder="+91 XXXXX XXXXX"></div>
+                <div class="form-group"><label>Delivery Address *</label><textarea id="chk-address" rows="3" required placeholder="House/Flat, Street, Landmark, City"></textarea></div>
+                <div class="form-group">
+                    <label>Payment Method *</label>
+                    <select id="chk-payment" required>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card on Delivery">Card on Delivery</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-ripple form-full" style="padding:15px;">Place Order</button>
+            </form>
+        </div>
+
+        <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <div id="chk-items" style="margin-bottom:16px; font-size:13.5px; color:var(--text-muted);"></div>
+            <div class="summary-row"><span>Subtotal</span><span id="chk-sub">&#8377;0.00</span></div>
+            <div class="summary-row"><span>Delivery</span><span id="chk-del">&#8377;20.00</span></div>
+            <div class="summary-row"><span>GST (5%)</span><span id="chk-gst">&#8377;0.00</span></div>
+            <div class="summary-row total"><span>Grand Total</span><span id="chk-grand">&#8377;0.00</span></div>
+        </div>
+    </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="config/supabase.js"></script>
+<script src="assets/js/supabase-app.js"></script>
+<script>TopApp.initShell("cart");</script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    TopApp.bindGlobalInteractions();
+    var cart = getCart();
+    if (cart.length === 0) {
+        document.getElementById("checkout-grid").style.display = "none";
+        document.getElementById("checkout-empty").style.display = "block";
+        return;
+    }
+
+    var totals = calcCartTotals(cart);
+    document.getElementById("chk-items").innerHTML = cart.map(function (it) {
+        return "<div style='display:flex; justify-content:space-between; margin-bottom:6px;'>" +
+            "<span>" + TopApp.esc(it.name) + " &times; " + it.qty + "</span>" +
+            "<span>&#8377;" + (it.price * it.qty).toFixed(2) + "</span></div>";
+    }).join("");
+    document.getElementById("chk-sub").innerHTML = "&#8377;" + totals.subtotal.toFixed(2);
+    document.getElementById("chk-del").innerHTML = "&#8377;" + totals.delivery.toFixed(2);
+    document.getElementById("chk-gst").innerHTML = "&#8377;" + totals.gst.toFixed(2);
+    document.getElementById("chk-grand").innerHTML = "&#8377;" + totals.grand.toFixed(2);
+
+    document.getElementById("checkout-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var orderObj = {
+            order_id: Math.floor(1000 + Math.random() * 9000),
+            full_name: document.getElementById("chk-name").value.trim(),
+            mobile: document.getElementById("chk-mobile").value.trim(),
+            address: document.getElementById("chk-address").value.trim(),
+            payment_method: document.getElementById("chk-payment").value,
+            items: cart,
+            subtotal: totals.subtotal,
+            delivery: totals.delivery,
+            gst: totals.gst,
+            total_amount: totals.grand,
+            created_at: new Date().toLocaleString()
+        };
+        localStorage.setItem("top_last_order", JSON.stringify(orderObj));
+        localStorage.removeItem("top_cart");
+        updateCartCount();
+        document.getElementById("placed-order-id").textContent = "#" + orderObj.order_id;
+        document.getElementById("checkout-grid").style.display = "none";
+        document.getElementById("checkout-success").style.display = "block";
+    });
+});
+</script>
+</body>
+</html>

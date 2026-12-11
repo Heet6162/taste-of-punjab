@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | The Taste Of Punjab</title>
+<meta name="description" content="The Taste Of Punjab - A premium, 100% Pure Vegetarian Punjabi restaurant offering authentic royal dining.">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/fontawesome.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/performance.css">
+<script>
+(function () {
+    if (localStorage.getItem('top-theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+    }
+})();
+</script>
+</head>
+<body>
+<div id="toast-container"></div>
+<div id="site-nav"></div>
+
+<section class="hero" id="home-hero">
+    <div class="hero-slides">
+        <div class="hero-slide active" style="background-image: url('SlideShow/Slideshow1.jpeg');"></div>
+        <div class="hero-slide" style="background-image: url('SlideShow/Slideshow2.jpeg');"></div>
+        <div class="hero-slide" style="background-image: url('SlideShow/Slideshow3.jpeg');"></div>
+    </div>
+    <div class="hero-content">
+        <span class="hero-subtitle">Royal Punjabi Dining Experience</span>
+        <h1>Taste <span>of Punjab</span></h1>
+        <p class="hero-tagline"><span id="typing-text">Experience the Authentic Taste of Punjab</span></p>
+        <div class="hero-buttons">
+            <a href="menu.html" class="btn btn-primary btn-ripple"><i class="fa-solid fa-utensils"></i> &nbsp;Explore Menu</a>
+            <a href="reservation.html" class="btn btn-outline btn-ripple"><i class="fa-solid fa-calendar-check"></i> &nbsp;Reserve Table</a>
+        </div>
+    </div>
+    <div class="slider-dots">
+        <button type="button" class="slider-dot active" aria-label="Slide 1"></button>
+        <button type="button" class="slider-dot" aria-label="Slide 2"></button>
+        <button type="button" class="slider-dot" aria-label="Slide 3"></button>
+    </div>
+    <div class="scroll-indicator"><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<section class="stats-section">
+    <div class="stat-item reveal active"><h2 class="counter" data-target="25" data-suffix="+">25+</h2><p>Years of Legacy</p></div>
+    <div class="stat-item reveal active"><h2 class="counter" data-target="120" data-suffix="+">120+</h2><p>Authentic Dishes</p></div>
+    <div class="stat-item reveal active"><h2 class="counter" data-target="50000" data-suffix="+">50000+</h2><p>Happy Customers</p></div>
+    <div class="stat-item reveal active"><h2 class="counter" data-target="100" data-suffix="%">100%</h2><p>Pure Vegetarian</p></div>
+</section>
+
+<section class="section section-alt" id="specials-section">
+    <div class="section-title reveal active">
+        <span class="tag">Chef's Recommendation</span>
+        <h2>Today's Special</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="specials-grid" id="specials-grid"></div>
+</section>
+
+<section class="section">
+    <div class="section-title reveal active">
+        <span class="tag">Royal Selections</span>
+        <h2>Featured Dishes</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="menu-grid" id="featured-grid"></div>
+    <div style="text-align:center; margin-top:50px;">
+        <a href="menu.html" class="btn btn-primary btn-ripple">View Full Menu &nbsp;<i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="section-title reveal active">
+        <span class="tag">Why Choose Us</span>
+        <h2>A Royal Culinary Journey</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="mv-grid">
+        <div class="mv-card reveal active"><i class="fa-solid fa-leaf"></i><h3>100% Pure Vegetarian</h3><p>Every dish crafted with the finest vegetarian ingredients, honouring authentic Punjabi tradition.</p></div>
+        <div class="mv-card reveal active"><i class="fa-solid fa-crown"></i><h3>Royal Dining Experience</h3><p>Elegant ambience, attentive service, and recipes passed down through generations of royal chefs.</p></div>
+        <div class="mv-card reveal active"><i class="fa-solid fa-fire-flame-curved"></i><h3>Tandoor-Fresh Breads</h3><p>Our naans, kulchas, and parathas are baked fresh in traditional clay tandoors every hour.</p></div>
+        <div class="mv-card reveal active"><i class="fa-solid fa-star"></i><h3>Award-Winning Recipes</h3><p>Recognised by Punjab Food Festival 3 years in a row for the most authentic dal makhani.</p></div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="section-title reveal active">
+        <span class="tag">Our World</span>
+        <h2>Restaurant Gallery</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="menu-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:16px;">
+        <div class="gallery-item reveal active" style="border-radius:14px; overflow:hidden; border:1px solid var(--glass-border);"><img src="images/Royal Punjabi.jpg" alt="Punjabi Thali" style="width:100%; height:200px; object-fit:cover;"></div>
+        <div class="gallery-item reveal active" style="border-radius:14px; overflow:hidden; border:1px solid var(--glass-border);"><img src="images/Dal Makhani.jpg" alt="Dal Makhani" style="width:100%; height:200px; object-fit:cover;"></div>
+        <div class="gallery-item reveal active" style="border-radius:14px; overflow:hidden; border:1px solid var(--glass-border);"><img src="images/Garlic Naan.jpg" alt="Naan Bread" style="width:100%; height:200px; object-fit:cover;"></div>
+        <div class="gallery-item reveal active" style="border-radius:14px; overflow:hidden; border:1px solid var(--glass-border);"><img src="images/panner butter masala.jpg" alt="Paneer Dish" style="width:100%; height:200px; object-fit:cover;"></div>
+        <div class="gallery-item reveal active" style="border-radius:14px; overflow:hidden; border:1px solid var(--glass-border);"><img src="images/Gulab jamun.jpg" alt="Gulab Jamun" style="width:100%; height:200px; object-fit:cover;"></div>
+        <div class="gallery-item reveal active" style="border-radius:14px; overflow:hidden; border:1px solid var(--glass-border);"><img src="images/Restaurant Interior.jpg" alt="Restaurant Interior" style="width:100%; height:200px; object-fit:cover;"></div>
+    </div>
+    <div style="text-align:center; margin-top:40px;">
+        <a href="gallery.html" class="btn btn-outline btn-ripple">View Full Gallery &nbsp;<i class="fa-solid fa-images"></i></a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title reveal active">
+        <span class="tag">What Our Guests Say</span>
+        <h2>Customer Reviews</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="testimonials-grid" id="testimonials-grid"></div>
+    <div style="text-align:center; margin-top:44px;">
+        <a href="review.html" class="btn btn-outline btn-ripple"><i class="fa-solid fa-star"></i> &nbsp;Leave a Review</a>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="cta-banner reveal active">
+        <span class="hero-subtitle" style="animation:none;">Royal Reservations</span>
+        <h2>Reserve Your Table Today</h2>
+        <p>Join us for an unforgettable royal Punjabi dining experience. Tables fill up fast on weekends!</p>
+        <div style="display:flex; gap:18px; justify-content:center; flex-wrap:wrap;">
+            <a href="reservation.html" class="btn btn-primary btn-ripple"><i class="fa-solid fa-calendar-check"></i> &nbsp;Book a Table</a>
+            <a href="contact.html" class="btn btn-outline btn-ripple"><i class="fa-solid fa-phone"></i> &nbsp;Call Us</a>
+        </div>
+    </div>
+</section>
+
+<div class="modal-overlay" id="food-modal">
+    <div class="modal-box">
+        <button type="button" class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+        <img src="" alt="" class="modal-img" id="modal-img">
+        <div class="modal-body">
+            <div class="cat-label" id="modal-cat"></div>
+            <h3 id="modal-name"></h3>
+            <p id="modal-desc"></p>
+            <div class="modal-price" id="modal-price"></div>
+            <button type="button" class="btn btn-primary btn-ripple" id="modal-add-cart" data-id="" data-name="" data-price="" data-image="">
+                <i class="fa-solid fa-cart-plus"></i> &nbsp;Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="config/supabase.js"></script>
+<script src="assets/js/supabase-app.js"></script>
+<script>TopApp.initShell("home");</script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    TopApp.bindGlobalInteractions();
+
+    TopApp.getMenuData().then(function (data) {
+        var specials = data.foods.filter(function (f) { return f.is_featured === 2 || f.is_featured === 3; }).slice(0, 3);
+        var featured = data.foods.filter(function (f) { return f.is_featured === 1 || f.is_featured === 3; }).slice(0, 6);
+
+        var spGrid = document.getElementById("specials-grid");
+        if (spGrid) {
+            if (specials.length === 0) {
+                document.getElementById("specials-section").style.display = "none";
+            } else {
+                spGrid.innerHTML = specials.map(TopApp.renderSpecialCard).join("");
+            }
+        }
+
+        var ftGrid = document.getElementById("featured-grid");
+        if (ftGrid) {
+            ftGrid.innerHTML = featured.map(TopApp.renderFoodCard).join("");
+        }
+    });
+
+    TopApp.getReviews(4).then(function (reviews) {
+        var grid = document.getElementById("testimonials-grid");
+        if (grid) {
+            grid.innerHTML = reviews.map(TopApp.renderTestimonialCard).join("");
+        }
+    });
+});
+</script>
+</body>
+</html>

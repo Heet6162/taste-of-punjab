@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Receipt | The Taste Of Punjab</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/fontawesome.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+@media print { .no-print { display: none !important; } body { background: #fff; color: #000; } }
+</style>
+</head>
+<body style="padding:40px 20px;">
+<div style="max-width:680px; margin:0 auto;">
+    <div class="no-print" style="display:flex; justify-content:space-between; margin-bottom:20px;">
+        <a href="menu.html" class="btn btn-outline">&larr; Back to Menu</a>
+        <button type="button" onclick="window.print()" class="btn btn-primary"><i class="fa-solid fa-print"></i> Print Receipt</button>
+    </div>
+
+    <div class="form-wrap" id="receipt-box" style="padding:36px;">
+        <div style="text-align:center; border-bottom:1px dashed var(--glass-border); padding-bottom:20px; margin-bottom:20px;">
+            <img src="images/logo.jpg" alt="Logo" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); margin-bottom:10px;">
+            <h2 style="color:var(--gold);">The Taste of Punjab</h2>
+            <p style="color:var(--text-muted); font-size:13px;">123 Royal Street, Model Town, Ludhiana, Punjab | Ph: +91 12345 67890</p>
+        </div>
+        <div id="receipt-content" style="color:var(--text-main); font-size:14px;">No recent order found.</div>
+    </div>
+</div>
+<script src="config/supabase.js"></script>
+<script src="assets/js/supabase-app.js"></script>
+<script>
+(function () {
+    var raw = localStorage.getItem("top_last_order");
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    var rows = (o.items || []).map(function (it) {
+        return "<tr><td>" + TopApp.esc(it.name) + "</td><td>" + it.qty + "</td><td>&#8377;" + parseFloat(it.price).toFixed(2) + "</td><td>&#8377;" + (it.price * it.qty).toFixed(2) + "</td></tr>";
+    }).join("");
+    document.getElementById("receipt-content").innerHTML =
+        "<p><strong>Order ID:</strong> #" + TopApp.esc(o.order_id) + "</p>" +
+        "<p><strong>Customer:</strong> " + TopApp.esc(o.full_name) + " (" + TopApp.esc(o.mobile) + ")</p>" +
+        "<p><strong>Address:</strong> " + TopApp.esc(o.address) + "</p>" +
+        "<p><strong>Payment:</strong> " + TopApp.esc(o.payment_method) + " &nbsp;|&nbsp; <strong>Date:</strong> " + TopApp.esc(o.created_at) + "</p>" +
+        "<table class='data-table' style='margin:20px 0;'><thead><tr><th>Dish</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+        "<div style='text-align:right; line-height:1.9;'>" +
+            "<div>Subtotal: &#8377;" + parseFloat(o.subtotal).toFixed(2) + "</div>" +
+            "<div>Delivery: &#8377;" + parseFloat(o.delivery).toFixed(2) + "</div>" +
+            "<div>GST (5%): &#8377;" + parseFloat(o.gst).toFixed(2) + "</div>" +
+            "<div style='font-size:18px; color:var(--gold); font-weight:700;'>Grand Total: &#8377;" + parseFloat(o.total_amount).toFixed(2) + "</div>" +
+        "</div>";
+})();
+</script>
+</body>
+</html>

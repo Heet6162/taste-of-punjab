@@ -1,0 +1,119 @@
+/* ============================================================
+   Taste of Punjab — Performance Override CSS
+   Disables all heavy animations for low-spec PCs
+   Add this AFTER style.css in the <head>
+============================================================ */
+
+/* Disable ALL CSS transitions and animations globally */
+*, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+}
+
+/* Make all reveal elements immediately visible */
+.reveal, .reveal-left, .reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+}
+.reveal.active, .reveal-left.active, .reveal-right.active {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Remove hero slider crossfade animation */
+.hero-slide {
+    transition: none !important;
+    animation: none !important;
+}
+
+/* Remove typing cursor blinking */
+.typing-cursor::after {
+    animation: none !important;
+    content: "" !important;
+}
+
+/* Remove floating/pulse/spin keyframe effects */
+.fav-btn, .btn-ripple, .food-card, .special-mini-card {
+    animation: none !important;
+}
+
+/* Keep hover usable but instant (no transition lag) */
+.food-card:hover, .btn:hover, .nav-links a:hover {
+    transition: none !important;
+}
+
+/* Remove loader */
+#loader {
+    display: none !important;
+}
+
+/* ============================================================
+   HTML ENTITY ICON STYLES
+   Makes &#xf07a; cart, &#9776; hamburger, &#128100; user
+   look neat in the navbar without Font Awesome
+============================================================ */
+#cart-icon-link {
+    font-family: "Font Awesome 6 Free", "FontAwesome", serif;
+    font-size: 20px;
+    font-weight: 900;
+    text-decoration: none;
+    color: var(--gold);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+.nav-user-icon {
+    font-family: "Font Awesome 6 Free", "FontAwesome", serif;
+    font-size: 20px;
+    font-weight: 900;
+    text-decoration: none;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-toggle {
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--gold);
+    display: none;
+}
+#theme-toggle {
+    font-size: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--gold);
+}/* ============================================================
+   FONT AWESOME ENTITY CODE RENDERING
+   &#xf09d; card  &#xf10b; UPI  &#xf0d6; cash
+   &#xf204; toggle-off  &#xf205; toggle-on  &#xf007; user
+============================================================ */
+.checkout-section-header,
+.payment-card-inner span[style*="FontAwesome"],
+.nav-user-icon,
+#cart-icon-link {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome", sans-serif;
+    font-weight: 900;
+}
+
+/* Payment card icon size */
+.payment-card-inner > span {
+    display: block;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+/* Toggle icon style (&#xf204; off / &#xf205; on) */
+.fa-toggle-entity {
+    font-family: "Font Awesome 6 Free", "FontAwesome", sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--gold);
+    vertical-align: middle;
+}
+

@@ -50,3 +50,12 @@ docker compose up --build
 ```
 
 Then open `http://localhost:8080/`.
+
+---
+
+## 3. Supabase Files Included in This Repository
+
+* `database/taste_of_punjab_supabase.sql` — PostgreSQL schema and seed data ready to run in **Supabase SQL Editor** (`https://supabase.com/dashboard/project/jrzyipvdofccysmsnaul/sql/new`).
+* `config/supabase.js` — Client configuration pre-filled with the Supabase project URL (`https://jrzyipvdofccysmsnaul.supabase.co`). Add your public `anon` key from **Project Settings → API** if building a JS frontend.
+* `.env.example` — Sample environment variables for MySQL/Docker and Supabase.
+* *(Local WAMP PHP + MySQL continues to use `config/db.php` and `database/taste_of_punjab.sql` unchanged.)*

@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (mImg)   mImg.src = imgUrl;
                 if (mName)  mName.textContent = name;
                 if (mDesc)  mDesc.textContent = desc;
-                if (mPrice) mPrice.textContent = "&#8377;" + parseFloat(price).toFixed(2);
+                if (mPrice) mPrice.textContent = "\u20B9" + parseFloat(price).toFixed(2);
                 if (mCat)   mCat.textContent = cat;
                 if (mCart) {
                     var imgFile = card.getAttribute("data-image") || (img ? img.getAttribute("data-filename") || img.src.split("/").pop() : "");

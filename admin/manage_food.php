@@ -87,7 +87,7 @@ include '../includes/header.php';
                 <tbody>
                     <?php while ($f = mysqli_fetch_assoc($foods)): ?>
                     <tr>
-                        <td><img src="../images/<?php echo $f['image']; ?>" style="width:40px;height:40px;object-fit:cover;border-radius:4px;" onerror="this.src='../assets/images/logo.jpg'"></td>
+                        <td><img src="../images/<?php echo $f['image']; ?>" style="width:40px;height:40px;object-fit:cover;border-radius:4px;" onerror="this.src='../images/logo.jpg'"></td>
                         <td style="font-weight:600;"><?php echo htmlspecialchars($f['food_name']); ?></td>
                         <td><span style="font-size:10.5px;text-transform:uppercase;color:var(--text-muted);"><?php echo htmlspecialchars($f['category_name']); ?></span></td>
                         <td style="color:var(--gold);font-weight:700;">&#8377;<?php echo number_format($f['price'], 2); ?></td>

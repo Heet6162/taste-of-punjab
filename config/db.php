@@ -84,6 +84,20 @@ function clean_input($conn, $data) {
     return $data;
 }
 
+// Null-safe scalar query helper (PHP 5.4 and PHP 8.x safe)
+if (!function_exists('top_scalar')) {
+    function top_scalar($conn, $sql, $col, $default = 0) {
+        $res = mysqli_query($conn, $sql);
+        if ($res) {
+            $row = mysqli_fetch_assoc($res);
+            if ($row && isset($row[$col])) {
+                return $row[$col];
+            }
+        }
+        return $default;
+    }
+}
+
 $check_admin = @mysqli_query($conn, "SELECT * FROM admin LIMIT 1");
 if ($check_admin && mysqli_num_rows($check_admin) === 0) {
     @mysqli_query($conn, "INSERT INTO admin (username, password, full_name, email, created_at) VALUES ('admin', 'Admin@123', 'Restaurant Admin', 'admin@tasteofpunjab.com', NOW())");

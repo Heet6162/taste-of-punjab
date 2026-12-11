@@ -110,7 +110,7 @@ include '../includes/header.php';
                 <div class="form-group">
                     <label>Replace Image (optional)</label>
                     <input type="file" name="image" accept="image/*">
-                    <img src="../assets/images/food/<?php echo htmlspecialchars($food['image']); ?>" onerror="this.src='https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=100&q=80'" style="width:70px; margin-top:10px; border-radius:8px;">
+                    <img src="../images/<?php echo htmlspecialchars($food['image']); ?>" onerror="this.src='../images/logo.jpg'" style="width:70px; margin-top:10px; border-radius:8px;">
                 </div>
                 <div class="form-row">
                     <div class="form-group"><label><input type="checkbox" name="is_veg" <?php echo $food['is_veg']?'checked':''; ?>> Vegetarian</label></div>

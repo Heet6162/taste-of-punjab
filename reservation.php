@@ -6,7 +6,7 @@ $base_path = "";
 
 // Require login to make a reservation
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php?redirect=reservation");
+    header("Location: login.php?redirect=reservation.php");
     exit;
 }
 

@@ -97,7 +97,7 @@ $reviews_result = mysqli_query($conn,
             <div class="smc-img-wrap">
                 <img src="images/<?php echo htmlspecialchars($special['image']); ?>"
                      loading="lazy"
-                     onerror="this.src='assets/images/logo.jpg'"
+                     onerror="this.src='images/logo.jpg'"
                      alt="<?php echo htmlspecialchars($special['food_name']); ?>">
                 <span class="tag-chip"><i class="fa-solid fa-star"></i> Special</span>
             </div>
@@ -153,7 +153,7 @@ $reviews_result = mysqli_query($conn,
                     <img src="images/<?php echo htmlspecialchars($food['image']); ?>"
                          loading="lazy"
                          data-filename="<?php echo htmlspecialchars($food['image']); ?>"
-                         onerror="this.src='assets/images/logo.jpg'"
+                         onerror="this.src='images/logo.jpg'"
                          alt="<?php echo htmlspecialchars($food['food_name']); ?>">
                     <?php if ($food['is_veg']): ?><span class="veg-badge">100% Veg</span><?php endif; ?>
                     <span class="rating"><i class="fa-solid fa-star"></i> <?php echo $food['rating']; ?></span>

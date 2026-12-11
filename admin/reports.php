@@ -5,16 +5,18 @@ $page_title = "Reports & Analytics";
 $base_path = "../";
 $current_admin_page = "reports";
 
-// Date filtering logic
-$start_date = isset($_GET['start_date']) ? $_GET['start_date'] : date("Y-m-d", strtotime("-30 days"));
-$end_date = isset($_GET['end_date'])   ? $_GET['end_date']   : date("Y-m-d");
+// Date filtering logic (validated YYYY-MM-DD)
+$default_start = date("Y-m-d", strtotime("-30 days"));
+$default_end   = date("Y-m-d");
+$start_date = (isset($_GET['start_date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['start_date'])) ? $_GET['start_date'] : $default_start;
+$end_date   = (isset($_GET['end_date'])   && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['end_date']))   ? $_GET['end_date']   : $default_end;
 
 $where_orders = "WHERE DATE(created_at) BETWEEN '$start_date' AND '$end_date'";
 
 // Quick Stats
-$total_revenue = mysqli_fetch_assoc(mysqli_query($conn, "SELECT IFNULL(SUM(total_amount),0) as t FROM orders $where_orders AND order_status != 'Cancelled'"))['t'];
-$total_orders = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM orders $where_orders"))['c'];
-$cancelled = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM orders $where_orders AND order_status = 'Cancelled'"))['c'];
+$total_revenue = top_scalar($conn, "SELECT IFNULL(SUM(total_amount),0) as t FROM orders $where_orders AND order_status != 'Cancelled'", 't', 0);
+$total_orders  = top_scalar($conn, "SELECT COUNT(*) as c FROM orders $where_orders", 'c', 0);
+$cancelled     = top_scalar($conn, "SELECT COUNT(*) as c FROM orders $where_orders AND order_status = 'Cancelled'", 'c', 0);
 
 // Top selling items
 $top_items = mysqli_query($conn, "

@@ -60,7 +60,7 @@ include 'includes/navbar.php';
 <section class="auth-wrap">
     <div class="form-wrap reveal">
         <div class="section-title" style="margin-bottom:28px; text-align:center;">
-            <img src="assets/images/logo.jpg" alt="The Taste of Punjab Logo" style="display:block; width:85px; height:85px; border-radius:50%; object-fit:cover; margin:0 auto 16px; border:3px solid var(--gold); box-shadow:0 0 20px rgba(212,175,55,0.35);">
+            <img src="images/logo.jpg" alt="The Taste of Punjab Logo" style="display:block; width:85px; height:85px; border-radius:50%; object-fit:cover; margin:0 auto 16px; border:3px solid var(--gold); box-shadow:0 0 20px rgba(212,175,55,0.35);">
             <span class="tag" style="display:block;">Account Recovery</span>
             <h2>Forgot Password</h2>
             <div class="divider"></div>

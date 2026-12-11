@@ -76,7 +76,7 @@ $food_result = mysqli_query($conn,
                     <img src="images/<?php echo htmlspecialchars($food['image']); ?>"
                          loading="lazy"
                          data-filename="<?php echo htmlspecialchars($food['image']); ?>"
-                         onerror="this.src='assets/images/logo.jpg'"
+                         onerror="this.src='images/logo.jpg'"
                          alt="<?php echo htmlspecialchars($food['food_name']); ?>">
                     <?php if ($food['is_veg']): ?>
                         <span class="veg-badge">100% Veg</span>

@@ -337,7 +337,7 @@ body {
 <div class="paper-receipt">
     <!-- Header -->
     <div class="pr-header">
-        <img src="assets/images/logo.jpg" alt="Logo" class="pr-logo">
+        <img src="images/logo.jpg" alt="Logo" class="pr-logo">
         <h2>The Taste of Punjab</h2>
         <p class="pr-sub">Authentic Royal Punjabi Cuisine & Dining</p>
         <p class="pr-contact">123 Royal Street, Model Town, Ludhiana, Punjab | Ph: +91 12345 67890</p>

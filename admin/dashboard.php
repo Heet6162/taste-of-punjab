@@ -6,17 +6,16 @@ $base_path = "../";
 $current_admin_page = "dashboard";
 
 // Stats
-$total_orders = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM orders"))['c'];
-$today_orders = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM orders WHERE DATE(created_at) = CURDATE()"))['c'];
-$pending_orders = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM orders WHERE order_status = 'Pending'"))['c'];
-$cancelled = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM orders WHERE order_status = 'Cancelled'"))['c'];
-$delivered = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM orders WHERE order_status = 'Delivered'"))['c'];
-$total_food = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM food_items"))['c'];
-$total_customers = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM users"))['c'];
-$total_res = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM reservations"))['c'];
-$pending_res = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as c FROM reservations WHERE status='Pending'"))['c'];
-$total_revenue = mysqli_fetch_assoc(mysqli_query($conn,
-    "SELECT IFNULL(SUM(total_amount),0) as total FROM orders WHERE order_status != 'Cancelled'"))['total'];
+$total_orders = top_scalar($conn, "SELECT COUNT(*) as c FROM orders", 'c', 0);
+$today_orders = top_scalar($conn, "SELECT COUNT(*) as c FROM orders WHERE DATE(created_at) = CURDATE()", 'c', 0);
+$pending_orders = top_scalar($conn, "SELECT COUNT(*) as c FROM orders WHERE order_status = 'Pending'", 'c', 0);
+$cancelled = top_scalar($conn, "SELECT COUNT(*) as c FROM orders WHERE order_status = 'Cancelled'", 'c', 0);
+$delivered = top_scalar($conn, "SELECT COUNT(*) as c FROM orders WHERE order_status = 'Delivered'", 'c', 0);
+$total_food = top_scalar($conn, "SELECT COUNT(*) as c FROM food_items", 'c', 0);
+$total_customers = top_scalar($conn, "SELECT COUNT(*) as c FROM users", 'c', 0);
+$total_res = top_scalar($conn, "SELECT COUNT(*) as c FROM reservations", 'c', 0);
+$pending_res = top_scalar($conn, "SELECT COUNT(*) as c FROM reservations WHERE status='Pending'", 'c', 0);
+$total_revenue = top_scalar($conn, "SELECT IFNULL(SUM(total_amount),0) as total FROM orders WHERE order_status != 'Cancelled'", 'total', 0);
 
 $recent_orders = mysqli_query($conn, "SELECT * FROM orders ORDER BY created_at DESC LIMIT 8");
 $recent_users = mysqli_query($conn, "SELECT * FROM users ORDER BY created_at DESC LIMIT 5");

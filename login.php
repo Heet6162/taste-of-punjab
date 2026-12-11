@@ -44,9 +44,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['user_id']   = $user['user_id'];
                 $_SESSION['user_name'] = $user['full_name'];
                 if (isset($_POST['remember'])) {
-                    setcookie("top_remember_email", $email, time() + (86400 * 30), "/");
+                    setcookie("top_remember_email", trim($_POST['email']), time() + (86400 * 30), "/");
                 }
-                $redirect = isset($_GET['redirect']) ? clean_input($conn, $_GET['redirect']) : 'dashboard.php';
+                $allowed_redirects = array(
+                    'dashboard.php'   => 'dashboard.php',
+                    'checkout.php'    => 'checkout.php',
+                    'reservation'     => 'reservation.php',
+                    'reservation.php' => 'reservation.php',
+                    'cart.php'        => 'cart.php',
+                    'menu.php'        => 'menu.php',
+                    'index.php'       => 'index.php',
+                    'review.php'      => 'review.php',
+                );
+                $req_redirect = isset($_GET['redirect']) ? trim($_GET['redirect']) : '';
+                $redirect = isset($allowed_redirects[$req_redirect]) ? $allowed_redirects[$req_redirect] : 'dashboard.php';
                 header("Location: " . $redirect);
                 exit;
             } else {

@@ -27,7 +27,7 @@ include 'includes/navbar.php';
     <div class="about-grid">
         <div class="about-img-wrap reveal-left">
             <img src="images/logo.jpg"
-                 onerror="this.src='assets/images/logo.jpg'"
+                 onerror="this.src='images/logo.jpg'"
                  alt="Our Restaurant Story">
             <div class="about-img-badge">
                 <span>25+</span>

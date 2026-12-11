@@ -4,7 +4,7 @@ $current = isset($current_page) ? $current_page : '';
 ?>
 <nav class="navbar" id="main-navbar">
     <a href="<?php echo $bp; ?>index.php" class="logo" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
-        <img src="<?php echo $bp; ?>images/logo.png" onerror="this.src='<?php echo $bp; ?>assets/images/logo.jpg'" alt="The Taste of Punjab" style="width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid var(--gold);">
+        <img src="<?php echo $bp; ?>images/logo.png" onerror="this.src='<?php echo $bp; ?>images/logo.jpg'" alt="The Taste of Punjab" style="width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid var(--gold);">
         <span>The Taste <span>of Punjab</span></span>
     </a>
 

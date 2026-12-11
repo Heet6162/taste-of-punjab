@@ -246,7 +246,7 @@ $reviews_result = mysqli_query($conn,
             array('url'=>'images/Dal Makhani.jpg', 'alt'=>'Dal Makhani'),
             array('url'=>'images/Garlic Naan.jpg', 'alt'=>'Naan Bread'),
             array('url'=>'images/panner butter masala.jpg', 'alt'=>'Paneer Dish'),
-            array('url'=>'images/Gulab Jamun.jpg', 'alt'=>'Gulab Jamun'),
+            array('url'=>'images/Gulab jamun.jpg', 'alt'=>'Gulab Jamun'),
             array('url'=>'images/Restaurant Interior.jpg', 'alt'=>'Restaurant Interior'),
         );
         foreach ($gallery_imgs as $gi):

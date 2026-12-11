@@ -10,12 +10,40 @@
 // On newer PHP it does nothing and the native functions are used instead.
 require_once __DIR__ . '/password_compat.php';
 
-$DB_HOST = "127.0.0.1";
-$DB_USER = "root";
-$DB_PASS = "";
-$DB_NAME = "taste_of_punjab";
+if (!function_exists('top_env')) {
+    function top_env($keys, $default = '') {
+        foreach ($keys as $k) {
+            $val = getenv($k);
+            if ($val !== false && $val !== '') {
+                return $val;
+            }
+            if (isset($_ENV[$k]) && $_ENV[$k] !== '') {
+                return $_ENV[$k];
+            }
+        }
+        return $default;
+    }
+}
 
-$conn = mysqli_connect($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME);
+$DB_HOST = top_env(array('DB_HOST', 'MYSQLHOST'), '127.0.0.1');
+$DB_PORT = (int) top_env(array('DB_PORT', 'MYSQLPORT'), '3306');
+$DB_USER = top_env(array('DB_USER', 'MYSQLUSER'), 'root');
+$DB_PASS = top_env(array('DB_PASS', 'MYSQLPASSWORD'), '');
+$DB_NAME = top_env(array('DB_NAME', 'MYSQLDATABASE'), 'taste_of_punjab');
+
+$db_url = top_env(array('MYSQL_URL', 'DATABASE_URL'), '');
+if ($db_url !== '' && top_env(array('DB_HOST', 'MYSQLHOST'), '') === '') {
+    $parsed = parse_url($db_url);
+    if (is_array($parsed)) {
+        if (!empty($parsed['host'])) $DB_HOST = $parsed['host'];
+        if (!empty($parsed['port'])) $DB_PORT = (int) $parsed['port'];
+        if (isset($parsed['user'])) $DB_USER = rawurldecode($parsed['user']);
+        if (isset($parsed['pass'])) $DB_PASS = rawurldecode($parsed['pass']);
+        if (!empty($parsed['path'])) $DB_NAME = ltrim($parsed['path'], '/');
+    }
+}
+
+$conn = mysqli_connect($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME, $DB_PORT);
 
 if (!$conn) {
     die("Database connection failed: " . mysqli_connect_error());

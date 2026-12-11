@@ -1,0 +1,13 @@
+.git
+.gitignore
+.vscode
+.idea
+*.log
+.env
+db_dump3.txt
+dump_db.php
+dump_db2.php
+dump_db3.php
+test_db.php
+check_tables.php
+replace_css_vars.php
